@@ -1,0 +1,709 @@
+{
+  "name": "DEK SwimAcademy Certificates",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b7ab4c14-aca2-402a-92a2-ab526d8a9bb5",
+      "name": "When clicking \"Execute Workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://pub-c2cf3e72fd2a499dbe9f290eb10d59d6.r2.dev/Deelnemers%20SwimAcademy%20Actueel%20(7).xlsx",
+        "options": {}
+      },
+      "id": "8562a40e-4ff1-4e86-bdd2-7dab47989714",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [
+        500,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "cc1af308-0ac9-49b3-bd6d-dfcc04d24085",
+      "name": "Spreadsheet File",
+      "type": "n8n-nodes-base.spreadsheetFile",
+      "typeVersion": 1,
+      "position": [
+        740,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field\n// called 'myNewField' to the JSON of each one\n\nvar\n   res = [];\n\nfor (const item of $input.all()) {\n  if (item.json.Onderdeel?.toLowerCase() == 'survival') {\n     item.json.templateId = 'W8VkHS2cTIWNK0Kl9vWB';\n    res.push(item);\n  }\n}\n\nif (res.length == 0) res.push({});\n\nreturn res"
+      },
+      "id": "b1046b86-49a7-430b-8eca-73ea26a673db",
+      "name": "Survival",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field\n// called 'myNewField' to the JSON of each one\n\nvar\n   res = [];\n\nfor (const item of $input.all()) {\n  if (item.json.Onderdeel?.toLowerCase() == 'schoolslag') { \n     item.json.templateId = 'XzOgdKcXShBpqHRGyXEd';\n    res.push(item);\n  }\n}\n\nif (res.length == 0) res.push({});\n\nreturn res"
+      },
+      "id": "6c92b2a5-6997-41ba-898b-f071d275fe87",
+      "name": "Schoolslag",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field\n// called 'myNewField' to the JSON of each one\n\nvar\n   res = [];\n\nfor (const item of $input.all()) {\n  if (item.json.Onderdeel?.toLowerCase() == 'snorkelen') {\n     item.json.templateId = 'j4gNSUXU6Vek8j3qHmi3';\n    res.push(item); //todo\n  }\n}\n\nif (res.length == 0) res.push({});\n\nreturn res"
+      },
+      "id": "61ebfca1-2fc1-4f4b-aa61-63d579827c5b",
+      "name": "Snorkelen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field\n// called 'myNewField' to the JSON of each one\n\nvar\n   res = [];\n\nfor (const item of $input.all()) {\n  if (item.json.Onderdeel?.toLowerCase() == 'vlinderslag') {\n     item.json.templateId = 'W8x6ZnkyQeVbDb9CFgPu';\n    res.push(item);\n  }\n}\n\nif (res.length == 0) res.push({});\n\nreturn res"
+      },
+      "id": "0748bd77-47f2-46e7-bd54-8c0b3e8fac49",
+      "name": "Vlinderslag",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        920
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://app.useanvil.com/api/v1/fill/{{ $json.templateId }}.pdf",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization_DEV",
+              "value": "Basic RElLRVZQTDhYakNYMVNTWVFuU3lvZkJaUFprZmNuOXI6"
+            },
+            {
+              "name": "Authorization",
+              "value": "Basic NzBybGxsWkI4dUxIamNHY3hqYTlQMVBMZXlaYzVHZXk6"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.requestJson) }}",
+        "options": {}
+      },
+      "id": "fb53f3ea-04ce-4a63-a10c-a1b904ed05ce",
+      "name": "HTTP Request1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [
+        2900,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Add a new field called 'myNewField' to the\n// JSON of the item\n\n// tem.json.Afzwemdatum+\"\");\n//   res[0].data.name.push(item.json.Naam);\n//   res[0].data.birthDate.push(item.json.Geboortedatum+\"\");\n// }\n\nvar res = {\n  \"title\": \"DEK Certificaat Schoolslag 1\",\n  \"fontSize\": 10,\n  \"textColor\": \"#092f3c\",\n  \"data\": {\n    \"swimDate\": $input.item.json.Afzwemdatum+\"\",\n    \"name\": $input.item.json.Naam,\n    \"birthDate\": $input.item.json.Geboortedatum+\"\" \n }\n};\n\n$input.item.json.requestJson = res;\n\nreturn $input.item;"
+      },
+      "id": "346e309b-0716-4d19-a785-97668abfc2f3",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        2740,
+        940
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "08ff1cfd-ce11-4989-a3c3-b58b8a314f36",
+      "name": "Split In Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 2,
+      "position": [
+        2500,
+        960
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "bucketName": "swim-academy",
+        "fileName": "={{ $json.Afzwemdatum }}/{{ $node[\"Split In Batches\"].json.Onderdeel }}-{{ $json[\"Naam\"] }}-{{ $node[\"Split In Batches\"].context[\"currentRunIndex\"] }}.pdf",
+        "additionalFields": {}
+      },
+      "id": "4c41da54-95a8-4757-88b2-8834123a91d8",
+      "name": "S3",
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        3140,
+        940
+      ],
+      "credentials": {
+        "s3": {
+          "id": "16",
+          "name": "CF R2 account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "766f390a-6990-431b-ace5-0baad47d1734",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        480
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "id": "c8acdac2-a8f8-4def-9a62-9dd3a991baeb",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        800
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "id": "9d7dba85-8ffb-44fb-b341-795835f2f708",
+      "name": "Merge2",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        620
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "8b7f35e0-af85-471a-baa0-dd2e4cf19ead",
+      "name": "Merge3",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        1220
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "id": "d93ae778-f30b-4508-8cd6-e2e707a6d4e0",
+      "name": "Merge4",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        1540
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {},
+      "id": "47b8b79e-c441-4618-9f87-89a1871407d3",
+      "name": "Merge5",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        1660,
+        1360
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "cf940a31-e95e-406e-8319-42b0e1a1fe2d",
+      "name": "Merge6",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field\n// called 'myNewField' to the JSON of each one\n\nvar\n   res = [];\n\nfor (const item of $input.all()) {\n  if (item.json.Onderdeel?.toLowerCase() == 'reddend zwemmen') { \n     item.json.templateId = 'PsYEJxRXojbLemK2vajK';\n    res.push(item);\n  }\n}\n\nif (res.length == 0) res.push({});\n\nreturn res"
+      },
+      "id": "ccd35a27-ce78-46d4-ab88-e56a323bc0e6",
+      "name": "Reddend zwemmen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field\n// called 'myNewField' to the JSON of each one\n\nvar\n   res = [];\n\nfor (const item of $input.all()) {\n  if (item.json.Onderdeel?.toLowerCase() == 'rugslag') {\n     item.json.templateId = 'bsJGl0IzFizIVc4jAPtJ';\n    res.push(item);\n  }\n}\n\nif (res.length == 0) res.push({});\n\nreturn res"
+      },
+      "id": "d4b06c41-2f01-492e-826c-9c03a3d70ed0",
+      "name": "Rugslag",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field\n// called 'myNewField' to the JSON of each one\n\nvar\n   res = [];\n\nfor (const item of $input.all()) {\n  if (item.json.Onderdeel?.toLowerCase() == 'waterpolo') {\n     item.json.templateId = 'UYVewMtPwA80M5YS2KNa';\n    res.push(item); //todo\n  }\n}\n\nif (res.length == 0) res.push({});\n\nreturn res"
+      },
+      "id": "85d9be2b-8663-4478-a297-d37e1001af7a",
+      "name": "Waterpolo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        1480
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.Onderdeel }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "6dfc94cc-ea82-49af-a14f-c682e49f47f3",
+      "name": "IF",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        2140,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "bucket",
+        "operation": "search",
+        "bucketName": "swim-academy",
+        "returnAll": true,
+        "additionalFields": {}
+      },
+      "id": "6626e91e-0671-48e6-b7b9-2d96ea719d1f",
+      "name": "S31",
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        340,
+        580
+      ],
+      "credentials": {
+        "s3": {
+          "id": "16",
+          "name": "CF R2 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "bucketName": "swim-academy",
+        "fileKey": "={{ $json.Key }}"
+      },
+      "id": "a9cae1b9-50fd-496f-81df-d6cb0b697c55",
+      "name": "S32",
+      "type": "n8n-nodes-base.s3",
+      "typeVersion": 1,
+      "position": [
+        560,
+        580
+      ],
+      "credentials": {
+        "s3": {
+          "id": "16",
+          "name": "CF R2 account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# Toevoegen: merge PDF\n\nhttps://developer.ilovepdf.com/pricing",
+        "height": 152.46252676659526,
+        "width": 696.0171306209851
+      },
+      "id": "5465b05d-3fdf-4b1c-a226-750aac157100",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2340,
+        1320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field\n// called 'myNewField' to the JSON of each one\n\nvar\n   res = [];\n\nfor (const item of $input.all()) {\n  if (item.json.Onderdeel?.toLowerCase() == 'borstcrawl') {\n     item.json.templateId = 'AZQQ70hzdaWZqktTgDcP';\n    res.push(item);\n  }\n}\n\nif (res.length == 0) res.push({});\n\nreturn res"
+      },
+      "id": "4c849be8-8953-4a0e-979c-48d8a8c90cc6",
+      "name": "borstcrawl",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        1660
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking \"Execute Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Spreadsheet File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spreadsheet File": {
+      "main": [
+        [
+          {
+            "node": "Survival",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Snorkelen",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Vlinderslag",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Schoolslag",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Reddend zwemmen",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Rugslag",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Waterpolo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "borstcrawl",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schoolslag": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "S3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "S3": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Survival": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Snorkelen": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vlinderslag": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Merge6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge4": {
+      "main": [
+        [
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge5": {
+      "main": [
+        [
+          {
+            "node": "Merge6",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge6": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reddend zwemmen": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rugslag": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Waterpolo": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "S31": {
+      "main": [
+        [
+          {
+            "node": "S32",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "borstcrawl": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Europe/Amsterdam",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "12"
+  },
+  "versionId": "27c982f8-2dc3-4ed0-95a8-59233ead5c87",
+  "id": "122",
+  "meta": {
+    "instanceId": "08e53d02357cfd54fd04c22e3504e00151f126ad2155546fed2741e7f1f778c4"
+  },
+  "tags": [
+    {
+      "createdAt": "2023-06-28T12:10:46.430Z",
+      "updatedAt": "2023-06-28T12:10:46.430Z",
+      "id": "13",
+      "name": "JRV"
+    }
+  ]
+}
